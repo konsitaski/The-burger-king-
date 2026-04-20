@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="The Burger King – Best burgers in Muzaffarabad. Order via WhatsApp.">
+<title>👑 The Burger King – Muzaffarabad</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#FFD700;--g2:#e6b800;--bg:#0f0f0f;--bg2:#171717;--bg3:#1f1f1f;--bd:rgba(255,215,0,.13);--txt:#f0f0f0;--muted:#999;--r:12px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:99;background:rgba(15,15,15,.97);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;gap:.5rem}
+.logo{font-size:1.05rem;font-weight:700;color:var(--g);white-space:nowrap}
+.nav-r{display:flex;gap:.35rem;align-items:center}
+.nav-r a{padding:.38rem .65rem;border-radius:7px;font-size:.77rem;color:var(--muted)}
+.nav-r a:hover{color:var(--g)}
+.nav-wa{background:var(--g) !important;color:#000 !important;font-weight:700;border-radius:8px;padding:.38rem .85rem !important}
+
+/* RIBBON */
+.ribbon{background:var(--g);color:#000;text-align:center;font-size:.72rem;font-weight:700;padding:.35rem .5rem;letter-spacing:.07em;overflow:hidden;position:relative}
+.ribbon::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sh 2.8s linear infinite}
+@keyframes sh{to{left:200%}}
+
+/* HERO */
+.hero{text-align:center;padding:3.2rem 1rem 2.2rem;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,215,0,.07) 0%,transparent 70%)}
+.hero-icon{font-size:4.5rem;display:block;animation:bob 3.2s ease-in-out infinite;line-height:1;margin-bottom:.7rem}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(1.9rem,7vw,3.4rem);font-weight:700;line-height:1.1;background:linear-gradient(135deg,#fff 40%,var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.45rem}
+.hero p{color:var(--muted);font-size:.9rem;max-width:370px;margin:.4rem auto 1.5rem;line-height:1.55}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:46px;padding:.6rem 1.35rem;border-radius:10px;font-weight:700;font-size:.87rem;cursor:pointer;border:none;transition:opacity .15s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-y{background:var(--g);color:#000}
+.btn-y:hover{background:var(--g2)}
+.btn-o{background:transparent;color:var(--g);border:2px solid var(--g)}
+.btn-o:hover{background:rgba(255,215,0,.08)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.stat{padding:1rem .4rem;text-align:center;background:var(--bg2)}
+.stat+.stat{border-left:1px solid var(--bd)}
+.stat-n{font-size:1.2rem;font-weight:700;color:var(--g);line-height:1}
+.stat-l{font-size:.62rem;color:var(--muted);margin-top:.22rem;letter-spacing:.04em}
+
+/* SECTION */
+section{padding:2.6rem 1rem}
+.sec-tag{font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;color:var(--g);margin-bottom:.32rem}
+.sec-h{font-size:clamp(1.45rem,5vw,2.1rem);font-weight:700;margin-bottom:.38rem;line-height:1.15}
+.sec-sub{color:var(--muted);font-size:.84rem;line-height:1.55;max-width:430px;margin-bottom:1.5rem}
+
+/* MENU GRID */
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:600px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.mgrid{grid-template-columns:repeat(4,1fr)}}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .38s ease,transform .38s ease}
+.card.vis{opacity:1;transform:none}
+.card:hover{border-color:var(--bd)}
+.c-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1c1c1c;display:block}
+.c-body{padding:.7rem;flex:1;display:flex;flex-direction:column;gap:.45rem}
+.c-name{font-size:.86rem;font-weight:700;line-height:1.25}
+.c-price{display:inline-block;background:rgba(255,215,0,.1);color:var(--g);font-size:.73rem;font-weight:700;padding:.14rem .48rem;border-radius:20px}
+.c-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:40px;background:var(--g);color:#000;border:none;border-radius:8px;font-size:.77rem;font-weight:700;cursor:pointer;transition:background .15s;text-decoration:none}
+.c-btn:hover{background:var(--g2)}
+
+/* ORDER FORM */
+#order{background:var(--bg2);border-top:1px solid var(--bd)}
+.fwrap{max-width:490px}
+.fgrid{display:grid;gap:.75rem;margin-top:1.3rem}
+.fl{display:flex;flex-direction:column;gap:.28rem}
+.fl label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fl input,.fl select{background:var(--bg3);border:1px solid rgba(255,255,255,.08);border-radius:9px;color:var(--txt);font-size:.87rem;padding:.65rem .85rem;outline:none;width:100%;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.fl input:focus,.fl select:focus{border-color:var(--g)}
+.fl select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23FFD700' d='M5 7L0 2h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center;padding-right:2.1rem}
+.fl select option{background:#1a1a1a}
+.fsub{width:100%;margin-top:.25rem}
+.fnote{font-size:.7rem;color:var(--muted);text-align:center;margin-top:.55rem;line-height:1.5}
+
+/* MAP */
+#map-sec{background:var(--bg);border-top:1px solid var(--bd)}
+.map-box{margin-top:1.3rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--bd);position:relative;padding-top:56.25%}
+.map-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block}
+
+/* CONTACT */
+#contact{background:var(--bg2);border-top:1px solid var(--bd)}
+.cgrid{display:grid;gap:.75rem;margin-top:1.3rem}
+@media(min-width:540px){.cgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.cgrid{grid-template-columns:repeat(4,1fr)}}
+.ccard{background:var(--bg3);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:1.1rem;text-align:center}
+.ci{font-size:1.55rem;margin-bottom:.38rem}
+.ct{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:.28rem}
+.cv{font-size:.8rem;color:var(--txt);line-height:1.45;word-break:break-word}
+.cv a{color:var(--g)}
+
+/* FOOTER */
+footer{background:#080808;border-top:1px solid var(--bd);padding:1.7rem 1rem;text-align:center}
+.flogo{font-size:1.05rem;font-weight:700;color:var(--g);margin-bottom:.45rem}
+.flinks{display:flex;flex-wrap:wrap;gap:.35rem .95rem;justify-content:center;margin:.55rem 0;font-size:.77rem;color:var(--muted)}
+.flinks a:hover{color:var(--g)}
+.fcopy{font-size:.67rem;color:rgba(255,255,255,.18);margin-top:.55rem}
+
+/* FAB */
+.fab{position:fixed;bottom:1.1rem;right:1.1rem;z-index:200;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 16px rgba(37,211,102,.4);cursor:pointer;transition:transform .15s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:25px;height:25px;fill:#fff}
+.pulse{position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulse 2.2s ease infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+
+/* TOAST */
+.toast{position:fixed;bottom:4.3rem;left:50%;transform:translateX(-50%) translateY(10px);background:var(--g);color:#000;font-size:.79rem;font-weight:700;padding:.48rem 1.1rem;border-radius:50px;opacity:0;transition:opacity .22s,transform .22s;pointer-events:none;z-index:300;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="ribbon">🔥 FREE DELIVERY IN MUZAFFARABAD &nbsp;·&nbsp; ORDER NOW ON WHATSAPP 🔥</div>
+
+<nav>
+  <div class="logo">👑 The Burger King</div>
+  <div class="nav-r">
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-wa" id="nwa" href="#" target="_blank" rel="noopener">📲 WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-icon">🍔</span>
+  <h1 id="hbrand"></h1>
+  <p>Handcrafted burgers &amp; street food. Fresh, hot &amp; delivered fast in Muzaffarabad.</p>
+  <div class="hero-btns">
+    <a class="btn btn-y" href="#menu">🍔 See Menu</a>
+    <a class="btn btn-o" id="hcall" href="#">📞 Call Now</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">8+</div><div class="stat-l">Items</div></div>
+  <div class="stat"><div class="stat-n">⭐4.9</div><div class="stat-l">Rating</div></div>
+  <div class="stat"><div class="stat-n">30m</div><div class="stat-l">Delivery</div></div>
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Fresh</div></div>
+</div>
+
+<section id="menu">
+  <div class="sec-tag">What We Serve</div>
+  <h2 class="sec-h">Our Menu</h2>
+  <p class="sec-sub">Tap any item to order instantly via WhatsApp.</p>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<section id="order">
+  <div class="fwrap">
+    <div class="sec-tag">Quick Order</div>
+    <h2 class="sec-h">Place Your Order</h2>
+    <p class="sec-sub">Fill in your details — we'll open WhatsApp with your order ready.</p>
+    <div class="fgrid">
+      <div class="fl"><label>Your Name</label><input id="fn" type="text" placeholder="Your name" autocomplete="name"></div>
+      <div class="fl"><label>Phone Number</label><input id="fp" type="tel" placeholder="03xx-xxxxxxx" autocomplete="tel"></div>
+      <div class="fl"><label>Delivery Address</label><input id="fa" type="text" placeholder="Street, area, Muzaffarabad" autocomplete="street-address"></div>
+      <div class="fl"><label>Select Item</label><select id="fi"></select></div>
+      <button class="btn btn-y fsub" id="fsub">📲 Send Order via WhatsApp</button>
+      <p class="fnote">You'll be taken to WhatsApp with your order pre-filled.</p>
+    </div>
+  </div>
+</section>
+
+<section id="map-sec">
+  <div class="sec-tag">Find Us</div>
+  <h2 class="sec-h">Our Location</h2>
+  <p class="sec-sub">Bela Noor Shah, Muzaffarabad, Azad Kashmir</p>
+  <div class="map-box">
+    <iframe
+      src="https://www.google.com/maps?q=Bela+Noor+Shah,+Muzaffarabad,+Azad+Kashmir&output=embed"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      title="The Burger King Location">
+    </iframe>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-tag">Get In Touch</div>
+  <h2 class="sec-h">Contact Us</h2>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+
+<footer>
+  <div class="flogo">👑 The Burger King</div>
+  <div class="flinks">
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#map-sec">Location</a>
+    <a href="#contact">Contact</a>
+    <a id="fwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="fcopy" id="fcopy"></div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <div class="pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── CONFIG ── */
+const CONFIG = {
+  brand:    "The Burger King",
+  phone:    "923285716470",
+  phoneDisplay: "03285716470",
+  email:    "shahg3132999@gmail.com",
+  location: "Bela Noor Shah, Muzaffarabad, Azad Kashmir",
+  delivery: "Available in Muzaffarabad"
+};
+
+const MENU = [
+  {name:"Badam Doodh",           price:250, keyword:"almond milk drink"},
+  {name:"Chana Chat",            price:200, keyword:"chana chaat street food"},
+  {name:"Sandwich",              price:300, keyword:"club sandwich food"},
+  {name:"Special Zinger Burger", price:550, keyword:"crispy chicken burger"},
+  {name:"Crispy Chicken Wings",  price:600, keyword:"fried chicken wings"},
+  {name:"Chicken Shawarma",      price:350, keyword:"chicken shawarma wrap"},
+  {name:"Loaded Fries",          price:400, keyword:"loaded cheese fries"},
+  {name:"Cone Ice Cream",        price:150, keyword:"soft serve ice cream cone"}
+];
+
+/* ── UTILS ── */
+const wa  = msg => `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(msg)}`;
+const $   = id  => document.getElementById(id);
+const glo = `Hello! I'd like to place an order at ${CONFIG.brand}.`;
+
+/* ── STATIC ── */
+$('hbrand').textContent = CONFIG.brand;
+$('hcall').href         = `tel:${CONFIG.phoneDisplay}`;
+$('fcopy').textContent  = `\u00A9 ${new Date().getFullYear()} ${CONFIG.brand}. All rights reserved.`;
+['nwa','fab','fwa'].forEach(id => $(id).href = wa(glo));
+
+/* ── MENU CARDS ── */
+const grid = $('mgrid');
+const WA_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+
+MENU.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.transitionDelay = (i % 4 * 55) + 'ms';
+  const src = 'https://source.unsplash.com/400x300/?' + encodeURIComponent(item.keyword);
+  const msg = 'I want to order ' + item.name + ' - ' + item.price + ' PKR';
+  card.innerHTML =
+    '<img class="c-img" src="' + src + '" alt="' + item.name + '" loading="lazy" width="400" height="300" onerror="this.src=\'https://source.unsplash.com/400x300/?food\'">' +
+    '<div class="c-body">' +
+      '<div class="c-name">' + item.name + '</div>' +
+      '<div class="c-price">PKR ' + item.price + '</div>' +
+      '<a class="c-btn" href="' + wa(msg) + '" target="_blank" rel="noopener">' + WA_SVG + ' Order Now</a>' +
+    '</div>';
+  grid.appendChild(card);
+});
+
+/* ── CARD FADE-IN ── */
+const obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, {threshold:.1});
+document.querySelectorAll('.card').forEach(function(c){ obs.observe(c); });
+
+/* ── ORDER FORM SELECT ── */
+var sel = $('fi');
+MENU.forEach(function(item){
+  var o = document.createElement('option');
+  o.value = item.name + ' - ' + item.price + ' PKR';
+  o.textContent = item.name + '  \u2014  PKR ' + item.price;
+  sel.appendChild(o);
+});
+
+$('fsub').addEventListener('click', function(){
+  var n = $('fn').value.trim();
+  var p = $('fp').value.trim();
+  var a = $('fa').value.trim();
+  var it = sel.value;
+  if(!n || !p || !a){ toast('\u26A0\uFE0F Please fill all fields'); return; }
+  var msg = '\uD83C\uDF54 *New Order \u2014 ' + CONFIG.brand + '*\n\n\uD83D\uDC64 Name: ' + n + '\n\uD83D\uDCDE Phone: ' + p + '\n\uD83D\uDCCD Address: ' + a + '\n\uD83D\uDED2 Item: ' + it + '\n\nPlease confirm my order!';
+  window.open(wa(msg), '_blank');
+});
+
+/* ── CONTACT CARDS ── */
+var CONTACTS = [
+  {ico:'\uD83D\uDCDE', tit:'Call Us',   val:'<a href="tel:' + CONFIG.phoneDisplay + '">' + CONFIG.phoneDisplay + '</a>'},
+  {ico:'\uD83D\uDCAC', tit:'WhatsApp',  val:'<a href="' + wa(glo) + '" target="_blank" rel="noopener">Chat Now</a>'},
+  {ico:'\u2709\uFE0F', tit:'Email',     val:'<a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>'},
+  {ico:'\uD83D\uDCCD', tit:'Location',  val: CONFIG.location}
+];
+var cg = $('cgrid');
+CONTACTS.forEach(function(c){
+  var d = document.createElement('div');
+  d.className = 'ccard';
+  d.innerHTML = '<div class="ci">' + c.ico + '</div><div class="ct">' + c.tit + '</div><div class="cv">' + c.val + '</div>';
+  cg.appendChild(d);
+});
+
+/* ── TOAST ── */
+function toast(msg, ms){
+  ms = ms || 2200;
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); }, ms);
+}
+</script>
+</body>
+</html>
